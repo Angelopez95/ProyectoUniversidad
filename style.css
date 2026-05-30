@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.loginCont {
+    width: 100%;
+    height: 100vh;
+}
+
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    background-color: rgb(125, 172, 184);
+    height: 100px;
+}
+
+h1, h2 {
+    color: white;
+    font-weight: 600;
+    font-size: 2em;
+}
+
+.contInicio {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+}
+
+.contForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 45%;
+    height: 450px;
+    border-radius: 30px;
+    margin: 50px 0px 0px 0px;
+    background-color: rgb(214, 223, 223);
+}
+
+.text1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    height: 90px;
+    border-radius: 30px 30px 0px 0px;
+    background-color: rgb(125, 172, 184);
+}
+
+#loginBiblioteca {
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.subtitle {
+    margin: 35px 0px 30px;
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #555;
+    width: 80%;
+}
+
+.form-group {
+    width: 80%; 
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column; 
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 8px; 
+    color: #333;
+}
+
+.form-group input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #b3b3b3;
+    border-radius: 8px; 
+    outline: none; 
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #666; 
+}
+
+#loginBiblioteca button {
+    width: 80%;
+    padding: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    background-color: #333; 
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+#loginBiblioteca button:hover {
+    background-color: #555; 
+}
+
+#dashboard {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f0f4f8;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(125, 172, 184);
+    padding: 0 50px;
+    height: 80px;
+}
+
+.dashboard-header h2 {
+    color: white;
+    font-size: 1.8em;
+}
+
+#logout-btn {
+    padding: 10px 20px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+#logout-btn:hover {
+    background-color: rgb(192, 57, 43);
+}
+
+.dashboard-content {
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.search-container {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: #888;
+}
+
+#search-input {
+    width: 100%;
+    padding: 15px 20px 15px 45px; 
+    font-size: 16px;
+    border: 2px solid rgb(125, 172, 184); 
+    border-radius: 25px; 
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#search-input:focus {
+    border-color: rgb(8, 103, 192);
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 30px; 
+    width: 95%;
+    max-width: 1600px;
+}
+
+.book-card {
+    background-color: white;
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 300px;
+    transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-card h3 {
+    color: #333;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.book-card p {
+    color: #666;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.book-card button {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: rgb(125, 172, 184);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.book-card button:hover {
+    background-color: rgb(8, 103, 192);
+}
