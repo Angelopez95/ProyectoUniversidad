@@ -13,10 +13,10 @@ try {
     if ($javaVersion -match "11|12|13|14|15|16|17|18|19|20") {
         Write-Host "✓ Java encontrado" -ForegroundColor Green
     } else {
-        Write-Host "⚠ Versión de Java puede no ser compatible (requiere 11+)" -ForegroundColor Yellow
+        Write-Host "Versión de Java puede no ser compatible (requiere 11+)" -ForegroundColor Yellow
     }
 } catch {
-    Write-Host "✗ Java no encontrado. Instala Java JDK 11+" -ForegroundColor Red
+    Write-Host "Java no encontrado. Instala Java JDK 11+" -ForegroundColor Red
     exit 1
 }
 
@@ -24,9 +24,9 @@ try {
 Write-Host "[2/4] Verificando Maven..." -ForegroundColor Yellow
 try {
     $mvnVersion = mvn -version 2>&1
-    Write-Host "✓ Maven encontrado" -ForegroundColor Green
+    Write-Host "Maven encontrado" -ForegroundColor Green
 } catch {
-    Write-Host "✗ Maven no encontrado. Instala Maven" -ForegroundColor Red
+    Write-Host "Maven no encontrado. Instala Maven" -ForegroundColor Red
     exit 1
 }
 
@@ -34,9 +34,9 @@ try {
 Write-Host "[3/4] Compilando proyecto..." -ForegroundColor Yellow
 mvn clean install -q
 if ($?) {
-    Write-Host "✓ Proyecto compilado exitosamente" -ForegroundColor Green
+    Write-Host "Proyecto compilado exitosamente" -ForegroundColor Green
 } else {
-    Write-Host "✗ Error en compilación. Revisa el output arriba." -ForegroundColor Red
+    Write-Host "✗Error en compilación. Revisa el output arriba." -ForegroundColor Red
     exit 1
 }
 
@@ -44,9 +44,9 @@ if ($?) {
 Write-Host "[4/4] Iniciando servidor BibliotecaServer..." -ForegroundColor Yellow
 Write-Host ""
 Write-Host "╔════════════════════════════════════════════════╗" -ForegroundColor Green
-Write-Host "║   SERVIDOR INICIADO ✓                         ║" -ForegroundColor Green
-Write-Host "║   Puerto: 4567                                ║" -ForegroundColor Green
-Write-Host "║   URL: http://localhost:4567                  ║" -ForegroundColor Green
+Write-Host "║   SERVIDOR INICIADO                            ║" -ForegroundColor Green
+Write-Host "║   Puerto: 4567                                 ║" -ForegroundColor Green
+Write-Host "║   URL: http://localhost: 4567                  ║" -ForegroundColor Green
 Write-Host "╚════════════════════════════════════════════════╝" -ForegroundColor Green
 Write-Host ""
 Write-Host "PRÓXIMO PASO:" -ForegroundColor Green

@@ -1,6 +1,7 @@
+# ProyectoUniversidad
+Proyecto Universitario: Solucion de software para gestion y administracion de biblioteca
 # Sistema de Gestión de Biblioteca - Prototipo Funcional
-
-## 🏗️ Arquitectura del Proyecto
+## Arquitectura del Proyecto
 
 ```
 ProyectoUniversidad/
@@ -23,7 +24,7 @@ ProyectoUniversidad/
 
 ---
 
-## 🔄 Flujo de Comunicación
+## Flujo de Comunicación
 
 ```
 ┌─────────────────┐
@@ -60,7 +61,7 @@ ProyectoUniversidad/
 
 ---
 
-## 📦 Dependencias
+## Dependencias
 
 ### Frontend
 - HTML5 (estructura semántica)
@@ -76,9 +77,9 @@ ProyectoUniversidad/
 
 ---
 
-## ✨ Características Implementadas
+## Características Implementadas
 
-### ✅ Frontend (HTML/CSS/JavaScript)
+### Frontend (HTML/CSS/JavaScript)
 - [x] Interfaz de login responsiva
 - [x] Búsqueda en tiempo real de libros
 - [x] Visualización de disponibilidad de ejemplares
@@ -87,7 +88,7 @@ ProyectoUniversidad/
 - [x] Manejo de errores de conexión
 - [x] Estilos modernos con validación visual
 
-### ✅ Backend (Java)
+### Backend (Java)
 - [x] API REST en puerto 4567
 - [x] Endpoints CRUD básicos
 - [x] Manejo de CORS (permite frontend local)
@@ -97,7 +98,7 @@ ProyectoUniversidad/
 - [x] Gestión de sesiones básica
 - [x] Mensajes de error descriptivos
 
-### ✅ Base de Datos (MySQL)
+### Base de Datos (MySQL)
 - [x] 5 tablas relacionales normalizadas
 - [x] 20 libros precargados
 - [x] 20 usuarios de prueba
@@ -106,13 +107,13 @@ ProyectoUniversidad/
 
 ---
 
-## 🔐 Autenticación y Seguridad
+## Autenticación y Seguridad
 
 ### Métodos de login:
 1. **Admin hardcoded**: `admin` / `1234`
 2. **Usuarios de BD**: Cualquier nombre en tabla `usuarios` (sin validar contraseña en prototipo)
 
-### ⚠️ Notas de seguridad:
+### Notas de seguridad:
 - **NO usar en producción** - credenciales sin encriptar
 - **Falta**: Hashing de contraseñas (bcrypt/argon2)
 - **Falta**: JWT/tokens para sesiones
@@ -121,7 +122,7 @@ ProyectoUniversidad/
 
 ---
 
-## 🎯 Funcionalidades Clave
+## Funcionalidades Clave
 
 ### 1. Listar Libros
 ```javascript
@@ -174,7 +175,7 @@ Respuesta: [
 
 ---
 
-## 📊 Modelo de Datos
+## Modelo de Datos
 
 ### Tabla: usuarios
 ```
@@ -213,7 +214,7 @@ autor_id (PK) | nombre | nacionalidad | fecha_nacimiento
 
 ---
 
-## 🚀 Cómo Ejecutar
+## Cómo Ejecutar
 
 ### Requisitos:
 - Java JDK 11+
@@ -243,7 +244,7 @@ Ver **INSTRUCCIONES.md** para guía detallada.
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ### Endpoints de verificación:
 ```bash
@@ -259,43 +260,23 @@ curl -X POST http://localhost:4567/login \
   -d '{"username":"admin","password":"1234"}'
 ```
 
----
 
-## 🔮 Mejoras Futuras
-
-- [ ] Autenticación JWT con token refresh
-- [ ] Contraseñas hasheadas con bcrypt
-- [ ] Devolución de libros (endpoint POST /devolver)
-- [ ] Multas por atrasos
-- [ ] Dashboard admin (gestionar libros, usuarios)
-- [ ] Notificaciones por email
-- [ ] Reportes de préstamos
-- [ ] Sistema de reserva por cola
-- [ ] Búsqueda avanzada (filtros por autor, año, categoría)
-- [ ] Integración con Swagger (documentación API automática)
-- [ ] Persistencia de sesión (HTTP sessions/JWT)
-- [ ] Despliegue en Docker
-- [ ] Testing unitario (JUnit) e integración
-- [ ] Migración a Spring Boot para estructura más robusta
-
----
-
-## 💾 Archivos Generados
+## Archivos
 
 ```
-✅ BibliotecaServer.java     (294 líneas)
-✅ pom.xml                    (XML Maven)
-✅ INSTRUCCIONES.md           (Guía de ejecución)
-✅ README.md                  (Este archivo)
+ BibliotecaServer.java     (294 líneas)
+ pom.xml                    (XML Maven)
+ INSTRUCCIONES.md           (Guía de ejecución)
+ README.md                  (Este archivo)
 
-✏️ app.js (modificado)        (Ahora usa API)
+app.js (modificado)        (Ahora usa API)
 ```
 
 ---
 
-## 📞 Contacto / Soporte
+## Contacto / Soporte
 
-Para problemas de conexión, ver sección "🐛 Solución de Problemas" en **INSTRUCCIONES.md**.
+Para problemas de conexión, ver sección "Solución de Problemas" en **INSTRUCCIONES.md**.
 
 ---
 

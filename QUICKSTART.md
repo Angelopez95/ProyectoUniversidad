@@ -1,13 +1,11 @@
-# 🚀 INICIO RÁPIDO - Biblioteca Prototipo
+# INICIO RÁPIDO - Biblioteca Prototipo
 
-## ⚡ En 3 pasos
-
-### Paso 1️⃣: Importar Base de Datos (una sola vez)
+### Paso 1: Importar Base de Datos (una sola vez)
 ```powershell
 mysql -u root < "BASE DE DATOS BIBLIOTECA.sql"
 ```
 
-### Paso 2️⃣: Compilar el Backend (terminal 1)
+### Paso: Compilar el Backend (terminal 1)
 ```powershell
 cd "C:\Users\MIGUEL-PC\Desktop\Programacion\ProyectoUniversidad"
 mvn clean install
@@ -22,7 +20,7 @@ mvn exec:java
 ╚═════════════════════════════════════════════════════╝
 ```
 
-### Paso 3️⃣: Servir Frontend (terminal 2)
+### Paso 3️: Servir Frontend (terminal 2)
 ```powershell
 cd "C:\Users\MIGUEL-PC\Desktop\Programacion\ProyectoUniversidad"
 npx http-server .
@@ -36,7 +34,7 @@ Luego abre tu navegador:
 
 ---
 
-## 🔐 Credenciales de Prueba
+## Credenciales de Prueba
 
 | Usuario | Contraseña | Rol |
 |---------|-----------|-----|
@@ -47,17 +45,17 @@ Luego abre tu navegador:
 
 ---
 
-## ✨ Lo que Puedes Hacer
+## Lo que Puedes Hacer
 
-✅ Ver todos los libros de la BD  
-✅ Buscar por título o autor (en tiempo real)  
-✅ Ver cuántos ejemplares hay disponibles  
-✅ Reservar un libro (se crea un préstamo de 14 días)  
-✅ Cerrar sesión  
+Ver todos los libros de la BD  
+Buscar por título o autor (en tiempo real)  
+Ver cuántos ejemplares hay disponibles  
+Reservar un libro (se crea un préstamo de 14 días)  
+Cerrar sesión  
 
 ---
 
-## 📁 Archivos Generados
+## Archivos Generados
 
 ```
 BibliotecaServer.java   ← Backend en Java (Spark)
@@ -71,7 +69,7 @@ QUICKSTART.md           ← Este archivo
 
 ---
 
-## 🐛 Si algo no funciona
+## Si algo no funciona
 
 ### "Error de conexión con servidor"
 → Verifica que la terminal 1 esté en ejecución (mvn exec:java)
@@ -87,7 +85,7 @@ QUICKSTART.md           ← Este archivo
 
 ---
 
-## 📊 Arquitectura en una Imagen
+## Arquitectura en una Imagen
 
 ```
 [NAVEGADOR HTML/JS]
@@ -101,7 +99,7 @@ QUICKSTART.md           ← Este archivo
 
 ---
 
-## 🎯 Próximos Pasos (Opcional)
+## Próximos Pasos (Opcional)
 
 - Ver archivos **INSTRUCCIONES.md** y **README-TECNICO.md** para más detalles
 - Agregar contraseñas hasheadas a usuarios
@@ -109,6 +107,4 @@ QUICKSTART.md           ← Este archivo
 - Desplegar en servidor real
 
 ---
-
-**¡Listo! Tu aplicación está funcional y lista para probar.** 🎉
 

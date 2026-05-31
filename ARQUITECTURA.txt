@@ -1,13 +1,13 @@
 ╔════════════════════════════════════════════════════════════════════════════╗
-║                  📚 BIBLIOTECA PROTOTIPO - ARQUITECTURA                     ║
+║                   BIBLIOTECA PROTOTIPO - ARQUITECTURA                     ║
 ╚════════════════════════════════════════════════════════════════════════════╝
 
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                             🖥️ NAVEGADOR WEB                                │
+│                              NAVEGADOR WEB                                │
 │                          (Localhost:8000/8080)                              │
 │                                                                              │
 │  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │          📄 index.html + 🎨 style.css + ✏️ app.js                   │  │
+│  │           index.html + style.css +  app.js                   │  │
 │  │                                                                       │  │
 │  │  ┌─────────────────────────┐      ┌─────────────────────────────┐  │  │
 │  │  │   LoginForm            │      │   Dashboard                 │  │  │
@@ -30,7 +30,7 @@
                                     ║
                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                      ☕ SERVIDOR JAVA (BibliotecaServer)                     │
+│                       SERVIDOR JAVA (BibliotecaServer)                     │
 │                      Spark Java Framework + JDBC                            │
 │                                                                              │
 │  ┌──────────────────────────────────────────────────────────────────────┐  │
@@ -60,7 +60,7 @@
                                     ║
                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                    🗄️ BASE DE DATOS MySQL (db_biblioteca)                    │
+│                     BASE DE DATOS MySQL (db_biblioteca)                    │
 │                                                                              │
 │  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────────┐  │
 │  │ TABLA: libros    │  │ TABLA: usuarios  │  │ TABLA: prestamos        │  │
@@ -103,7 +103,7 @@
    │ Java procesa:     ✓ Validación contra tabla usuarios                   │
    │ Responde:         {ok: true, usuario_id: X, nombre: Y}                │
    │ JS guarda:        usuarioActual = {usuario_id, nombre}                │
-   │ Pantalla:         Muestra Dashboard y carga libros 📚                  │
+   │ Pantalla:         Muestra Dashboard y carga libros                  │
    └────────────────────────────────────────────────────────────────────────┘
 
 2. SE CARGAN LOS LIBROS
@@ -153,7 +153,7 @@
 
 
 ════════════════════════════════════════════════════════════════════════════════
-                            📊 INDEPENDENCIA TÉCNICA
+                            INDEPENDENCIA TÉCNICA
 ════════════════════════════════════════════════════════════════════════════════
 
  ┌─ FRONTEND AGNÓSTICO
@@ -170,7 +170,7 @@
 
 
 ════════════════════════════════════════════════════════════════════════════════
-                              ✅ VERIFICACIONES
+                               VERIFICACIONES
 ════════════════════════════════════════════════════════════════════════════════
 
 ✓ Binary protocol de MySQL:      FUNCIONANDO
@@ -184,21 +184,21 @@
 
 
 ════════════════════════════════════════════════════════════════════════════════
-                                  🚀 PRÓXIMO INICIO
+                                   PRÓXIMO INICIO
 ════════════════════════════════════════════════════════════════════════════════
 
-Terminal 1️⃣  (Backend):
+Terminal 1  (Backend):
   cd "C:\Users\MIGUEL-PC\Desktop\Programacion\ProyectoUniversidad"
   mvn exec:java
 
-Terminal 2️⃣  (Frontend):
+Terminal 2  (Frontend):
   cd "C:\Users\MIGUEL-PC\Desktop\Programacion\ProyectoUniversidad"
   npx http-server .
 
-Navegador 🌐  :
+Navegador :
   http://localhost:8080
 
-Login 🔐 :
+Login :
   Usuario: admin
   Contraseña: 1234
 

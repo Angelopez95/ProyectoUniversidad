@@ -1,4 +1,4 @@
-# ✅ SOLUCIÓN DEL ERROR - ClassNotFoundException
+# SOLUCIÓN DEL ERROR - ClassNotFoundException
 
 ## El problema
 Maven no encontraba la clase `BibliotecaServer` porque estaba en la raíz del proyecto.

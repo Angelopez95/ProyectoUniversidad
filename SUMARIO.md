@@ -1,11 +1,11 @@
-# 📋 SUMARIO DE CAMBIOS - Biblioteca Prototipo
+# SUMARIO DE CAMBIOS - Biblioteca Prototipo
 
 **Fecha:** 2026-05-30  
-**Estado:** ✅ Completado
+**Estado:** Completado
 
 ---
 
-## 📦 ARCHIVOS CREADOS
+## ARCHIVOS
 
 ### 1. **BibliotecaServer.java** *(296 líneas)*
    - Backend REST con Spark Java
@@ -59,17 +59,17 @@
 
 ---
 
-## ✏️ ARCHIVOS MODIFICADOS
+##  ARCHIVOS MODIFICADOS
 
 ### 1. **app.js** *(166 líneas, antes 86)*
    **Cambios realizados:**
 
-   ✅ **Removidos:**
+   **Removidos:**
    - Array `inventarioLibros` hardcodeado
    - Login local (admin/1234 validado en cliente)
    - Datos de ejemplo en memoria
 
-   ✅ **Agregados:**
+    **Agregados:**
    - Variable `API_URL = 'http://localhost:4567'`
    - Variable global `usuarioActual`
    - Función `loadBooksFromServer()` con fetch
@@ -79,7 +79,7 @@
    - Manejo de errores de conexión
    - Console logs informativos
 
-   ✅ **Mejorado:**
+   **Mejorado:**
    - `mostrarLibros()` ahora muestra ejemplares disponibles
    - Botones "Reservar" habilitados/deshabilitados según stock
    - Indicador visual de disponibilidad (color verde/rojo)
@@ -88,28 +88,28 @@
 
 ---
 
-## 🗄️ ESTRUCTURA FINAL DEL PROYECTO
+##  ESTRUCTURA FINAL DEL PROYECTO
 
 ```
 ProyectoUniversidad/
-├── 📄 index.html                         (sin cambios)
-├── 🎨 style.css                          (sin cambios)
-├── ✏️ app.js                             (MODIFICADO - ahora con API)
-├── 🖥️ BibliotecaServer.java             (NUEVO - backend)
-├── 📋 pom.xml                            (NUEVO - Maven config)
-├── 📚 BASE DE DATOS BIBLIOTECA.sql       (sin cambios)
+├──  index.html                         (sin cambios)
+├──  style.css                          (sin cambios)
+├──  app.js                             (MODIFICADO - ahora con API)
+├──  BibliotecaServer.java             (NUEVO - backend)
+├──  pom.xml                            (NUEVO - Maven config)
+├──  BASE DE DATOS BIBLIOTECA.sql       (sin cambios)
 │
-├── 📖 QUICKSTART.md                      (NUEVO - 3 pasos)
-├── 📖 INSTRUCCIONES.md                   (NUEVO - guía completa)
-├── 📖 README-TECNICO.md                  (NUEVO - documentación)
-├── 📖 SUMARIO.md                         (este archivo)
+├──  QUICKSTART.md                      (NUEVO - 3 pasos)
+├──  INSTRUCCIONES.md                   (NUEVO - guía completa)
+├──  README-TECNICO.md                  (NUEVO - documentación)
+├──  SUMARIO.md                         (este archivo)
 │
-└── 🚀 start.ps1                          (NUEVO - script arranque)
+└──  start.ps1                          (NUEVO - script arranque)
 ```
 
 ---
 
-## 🔄 CÓMO FUNCIONA AHORA
+##  CÓMO FUNCIONA AHORA
 
 ### Antes (Prototipo Solo Frontend)
 ```
@@ -131,7 +131,7 @@ MySQL Database
 
 ---
 
-## 📊 ESTADÍSTICAS
+##  ESTADÍSTICAS
 
 | Aspecto | Detalle |
 |---------|---------|
@@ -145,7 +145,7 @@ MySQL Database
 
 ---
 
-## ✨ FUNCIONALIDADES HABILITADAS
+##  FUNCIONALIDADES HABILITADAS
 
 - [x] **Login seguro** contra base de datos MySQL
 - [x] **Carga dinámica** de libros desde servidor
@@ -158,7 +158,7 @@ MySQL Database
 
 ---
 
-## 🚀 COMANDOS RÁPIDOS
+##  COMANDOS RÁPIDOS
 
 ```powershell
 # Compilar
@@ -179,7 +179,7 @@ curl http://localhost:4567/books
 
 ---
 
-## 🔐 CREDENCIALES POR DEFECTO
+##  CREDENCIALES POR DEFECTO
 
 ```
 Usuario: admin
@@ -190,7 +190,7 @@ O cualquier usuario de la tabla "usuarios" en BD
 
 ---
 
-## 🎯 PRÓXIMAS MEJORAS SUGERIDAS
+##  PRÓXIMAS MEJORAS SUGERIDAS
 
 1. **Seguridad:**
    - [ ] Hashear contraseñas con bcrypt
@@ -218,9 +218,9 @@ O cualquier usuario de la tabla "usuarios" en BD
 
 ---
 
-## 📝 NOTAS IMPORTANTES
+##  NOTAS IMPORTANTES
 
-⚠️ **Este es un PROTOTIPO - NO es apto para producción.**
+ **Este es un PROTOTIPO - NO apto para producción aun.**
 
 - Las credenciales NO están encriptadas
 - El CORS está abierto a todos (desarrollo only)
@@ -236,7 +236,7 @@ Para un sistema real:
 
 ---
 
-## ✅ TESTING BÁSICO
+##  TESTING BÁSICO
 
 ### Health Check
 ```bash
@@ -268,7 +268,7 @@ curl -X POST http://localhost:4567/reserve \
 
 ---
 
-## 📞 ARCHIVOS DE REFERENCIA
+##  ARCHIVOS DE REFERENCIA
 
 Todos los archivos están **completamente funcionales y comentados**:
 
@@ -279,23 +279,17 @@ Todos los archivos están **completamente funcionales y comentados**:
 
 ---
 
-## 🎉 RESUMEN
+## RESUMEN
 
-Tu proyecto ahora es **totalmente funcional** como un prototipo de aplicación web real:
-
-✅ **Frontend:** HTML/CSS/JavaScript moderno  
-✅ **Backend:** Java con Spark + REST API  
-✅ **Base de datos:** MySQL con 80+ registros de prueba  
-✅ **Comunicación:** CORS-enabled, JSON, transacciones ACID  
-✅ **Documentación:** 4 archivos de guía + código comentado  
+**Frontend:** HTML/CSS/JavaScript moderno  
+**Backend:** Java con Spark + REST API  
+**Base de datos:** MySQL con 80+ registros de prueba  
+**Comunicación:** CORS-enabled, JSON, transacciones ACID  
+**Documentación:** 4 archivos de guía + código comentado  
 
 **Tiempo de inicio:** 3 pasos simples (< 2 minutos)  
 **Mantenibilidad:** Alta (código limpio y modular)  
-**Escalabilidad:** Base para migrar a Spring Boot si es necesario  
-
----
-
-**¡Proyecto completado exitosamente!** 🚀📚
+**Escalabilidad:** Base para migrar a Spring Boot si es necesario
 
 **Fecha final:** 2026-05-30  
 **Versión:** 1.0-SNAPSHOT

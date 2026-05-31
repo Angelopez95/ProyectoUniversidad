@@ -1,6 +1,6 @@
-# 📚 Guía de Ejecución - Biblioteca Prototipo
+# Guía de Ejecución - Biblioteca Prototipo
 
-## ✅ Requisitos previos
+## Requisitos previos
 
 1. **Java JDK 11+** instalado
    - Verificar: `java -version` en PowerShell
@@ -16,7 +16,7 @@
 
 ---
 
-## 🗄️ Paso 1: Importar la Base de Datos
+## Paso 1: Importar la Base de Datos
 
 ### Opción A: Con MySQL Workbench
 1. Abre MySQL Workbench
@@ -48,7 +48,7 @@ Deberías ver 20 libros en la tabla.
 
 ---
 
-## 🔧 Paso 2: Compilar el Backend
+## Paso 2: Compilar el Backend
 
 ```powershell
 # Navega a la carpeta del proyecto
@@ -62,7 +62,7 @@ Espera a que termine. Verás: `[INFO] BUILD SUCCESS` al final.
 
 ---
 
-## ▶️ Paso 3: Ejecutar el Servidor Backend
+## Paso 3: Ejecutar el Servidor Backend
 
 ```powershell
 # Desde la carpeta del proyecto
@@ -86,7 +86,7 @@ mvn exec:java
 
 ---
 
-## 🌐 Paso 4: Abrir el Frontend
+## Paso 4: Abrir el Frontend
 
 En una **NUEVA ventana de PowerShell**:
 
@@ -107,7 +107,7 @@ O simplemente **abre el archivo `index.html`** en tu navegador (pero puede que h
 
 ---
 
-## 🔐 Paso 5: Usar la Aplicación
+## Paso 5: Usar la Aplicación
 
 ### Credenciales para Login:
 
@@ -131,7 +131,7 @@ O simplemente **abre el archivo `index.html`** en tu navegador (pero puede que h
 
 ---
 
-## 🧪 Testing: Verificar que todo funcione
+## Testing: Verificar que todo funcione
 
 ### En el navegador (Console - F12):
 ```javascript
@@ -151,7 +151,7 @@ fetch('http://localhost:4567/login', {
 
 ---
 
-## 🐛 Solución de Problemas
+## Solución de Problemas
 
 ### "No se puede conectar a la BD"
 - ✓ Verifica que MySQL esté corriendo: `mysql -u root`
@@ -173,7 +173,7 @@ fetch('http://localhost:4567/login', {
 
 ---
 
-## 📊 Estructura de API REST
+## Estructura de API REST
 
 | Método | Endpoint | Parámetros | Respuesta |
 |--------|----------|-----------|----------|
@@ -185,7 +185,7 @@ fetch('http://localhost:4567/login', {
 
 ---
 
-## 📝 Notas Importantes
+## Notas Importantes
 
 1. **Sin contraseñas reales**: La tabla `usuarios` no tiene columna de contraseña. Es un prototipo.
    - Para producción: agregar `PASSWORD` y usar bcrypt/argon2.
@@ -197,18 +197,4 @@ fetch('http://localhost:4567/login', {
 
 4. **Base de datos limpia**: Cada vez que reinicies, se mantiene el estado (no hay rollback automático).
 
----
-
-## 🎯 Próximos pasos (opcional)
-
-- Agregar autenticación JWT con tokens
-- Hashear contraseñas con BCrypt
-- Agregar endpoint para devolver libros
-- Crear interfaz admin para gestionar libros
-- Desplegar en servidor real (Heroku, AWS, Azure)
-- Cambiar a Spring Boot o Quarkus (frameworks más robustos)
-
----
-
-**¡Listo! Disfruta tu prototipo de biblioteca. 📚**
 
