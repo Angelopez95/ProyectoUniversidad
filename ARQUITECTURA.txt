@@ -1,0 +1,206 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  📚 BIBLIOTECA PROTOTIPO - ARQUITECTURA                     ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                             🖥️ NAVEGADOR WEB                                │
+│                          (Localhost:8000/8080)                              │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │          📄 index.html + 🎨 style.css + ✏️ app.js                   │  │
+│  │                                                                       │  │
+│  │  ┌─────────────────────────┐      ┌─────────────────────────────┐  │  │
+│  │  │   LoginForm            │      │   Dashboard                 │  │  │
+│  │  │  - Username            │──┬──→├─ Lista de Libros           │  │  │
+│  │  │  - Password            │  │   │ - Buscar (en tiempo real)  │  │  │
+│  │  │  - Submit              │  │   │ - Ver disponibilidad       │  │  │
+│  │  └─────────────────────────┘  │   │ - Botón Reservar          │  │  │
+│  │                                │   └─────────────────────────────┘  │  │
+│  │                                │                                      │  │
+│  │                       [JAVASCRIPT FETCH API]                         │  │
+│  │                                │                                      │  │
+│  │                   HTTP POST/GET | Content-Type: application/json    │  │
+│  │                                ▼                                      │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ║
+                            ┌────────┴────────┐
+                            │ PUERTO: 4567    │
+                            └────────┬────────┘
+                                    ║
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      ☕ SERVIDOR JAVA (BibliotecaServer)                     │
+│                      Spark Java Framework + JDBC                            │
+│                                                                              │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                         REST ENDPOINTS                               │  │
+│  ├──────────────────────────────────────────────────────────────────────┤  │
+│  │  GET  /books              → Lista todos los libros                  │  │
+│  │  POST /login              → Autentica usuario (admin o BD)          │  │
+│  │  POST /reserve            → Crea préstamo de libro                  │  │
+│  │  GET  /mis-prestamos/:id  → Obtiene mis préstamos                   │  │
+│  │  GET  /ping               → Health check (conectividad)             │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                    │                                        │
+│           [JDBC - CONECTORES MYSQL] │ Validación de datos      │
+│                   SQL Queries       │ Transacciones            │
+│                   Manejo errores    │ Seguridad               │
+│                                    ▼                                        │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │               Conexión MySQL: localhost:3306                         │  │
+│  │               Usuario: root (sin password en dev)                    │  │
+│  │               Base de datos: db_biblioteca                           │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ║
+                            ┌────────┴────────┐
+                            │ PUERTO: 3306    │
+                            └────────┬────────┘
+                                    ║
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    🗄️ BASE DE DATOS MySQL (db_biblioteca)                    │
+│                                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────────────┐  │
+│  │ TABLA: libros    │  │ TABLA: usuarios  │  │ TABLA: prestamos        │  │
+│  ├──────────────────┤  ├──────────────────┤  ├──────────────────────────┤  │
+│  │ libro_id (PK)    │  │ usuario_id (PK)  │  │ prestamo_id (PK)        │  │
+│  │ titulo           │  │ nombre           │  │ usuario_id (FK)         │  │
+│  │ nombre_autor     │  │ email            │  │ libro_id    (FK)        │  │
+│  │ isbn             │  │ telefono         │  │ fecha_prestamo          │  │
+│  │ editorial        │  │ direccion        │  │ fecha_devolucion_pactada│  │
+│  │ anio_publicacion │  │ fecha_registro   │  │ estado                  │  │
+│  │ ejemplares_disp* │  │                  │  └──────────────────────────┘  │
+│  ├──────────────────┤  └──────────────────┘                                │
+│  │ 20 REGISTROS     │   20 REGISTROS      ┌──────────────────────────────┐  │
+│  └──────────────────┘                     │ TABLA: autores             │  │
+│                                           ├──────────────────────────────┤  │
+│  ┌──────────────────────────────────────┐ │ autor_id (PK)              │  │
+│  │ TABLA: devoluciones                  │ │ nombre                     │  │
+│  ├──────────────────────────────────────┤ │ nacionalidad                │  │
+│  │ devolucion_id (PK)                   │ │ fecha_nacimiento           │  │
+│  │ prestamo_id (FK)                     │ ├──────────────────────────────┤  │
+│  │ fecha_entrega_real                   │ │ 20 REGISTROS               │  │
+│  │ observaciones                        │ └──────────────────────────────┘  │
+│  └──────────────────────────────────────┘                                │
+│                                                                              │
+│  ╔══════════════════════════════════════════════════════════════════════╗  │
+│  ║  TOTAL: 5 TABLAS | 80+ REGISTROS | INTEGRIDAD REFERENCIAL HABILITADA  ║  │
+│  ╚══════════════════════════════════════════════════════════════════════╝  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+════════════════════════════════════════════════════════════════════════════════
+                              ⚡ FLUJO DE DATOS ⚡
+════════════════════════════════════════════════════════════════════════════════
+
+1. USUARIO INICIA SESIÓN
+   ┌────────────────────────────────────────────────────────────────────────┐
+   │ Usuario escribe:  admin / 1234                                         │
+   │ JS evento:        loginForm.submit                                     │
+   │ Envía:            POST /login {username, password}                     │
+   │ Java procesa:     ✓ Validación contra tabla usuarios                   │
+   │ Responde:         {ok: true, usuario_id: X, nombre: Y}                │
+   │ JS guarda:        usuarioActual = {usuario_id, nombre}                │
+   │ Pantalla:         Muestra Dashboard y carga libros 📚                  │
+   └────────────────────────────────────────────────────────────────────────┘
+
+2. SE CARGAN LOS LIBROS
+   ┌────────────────────────────────────────────────────────────────────────┐
+   │ JS llamada:       fetch(API_URL + /books)                              │
+   │ Java procesa:     SELECT * FROM libros ORDER BY titulo                 │
+   │ BD retorna:       20 libros con datos completos                        │
+   │ JS recibe:        Array de objetos JSON                                │
+   │ JS mapea:         Convierte a formato compatible                       │
+   │ Pantalla:         Genera tarjetas con c/libro (grid 280px)             │
+   └────────────────────────────────────────────────────────────────────────┘
+
+3. USUARIO BUSCA UN LIBRO
+   ┌────────────────────────────────────────────────────────────────────────┐
+   │ Usuario escribe:  "García" en search bar                               │
+   │ JS evento:        input.keyup (tiempo real)                            │
+   │ Filtra:           Array local ya cargado (cliente-side)                │
+   │ Pantalla:         Muestra solo libros coincidentes                     │
+   │ ✓ RÁPIDO:         Sin llamadas HTTP (solo usa lo ya cargado)           │
+   └────────────────────────────────────────────────────────────────────────┘
+
+4. USUARIO RESERVA UN LIBRO
+   ┌────────────────────────────────────────────────────────────────────────┐
+   │ Usuario clic:     Botón "Reservar Libro"                               │
+   │ JS evento:        click handler en tarjeta                             │
+   │ Valida:           ✓ Usuario logueado? ✓ Ejemplares disponibles?       │
+   │ Envía:            POST /reserve {usuario_id, libro_id}                │
+   │ Java procesa:     (TRANSACCIÓN ACID)                                   │
+   │   - Valida:       SELECT ejemplares WHERE id = ? FOR UPDATE            │
+   │   - Inserta:      INSERT INTO prestamos (...)                          │
+   │   - Actualiza:    UPDATE libros SET ejemplares = ejemplares - 1       │
+   │   - Commit/Roll:  Si todo OK → COMMIT; si error → ROLLBACK            │
+   │ Responde:         {ok: true, devolucion: "2026-06-13"}                │
+   │ JS recibe:        Muestra alerta con confirmaición                     │
+   │ Pantalla:         Recarga libros (actualiza disponibilidad)            │
+   │ BD resultado:     Nuevo registro en prestamos + stock actualizado      │
+   └────────────────────────────────────────────────────────────────────────┘
+
+5. USUARIO HACE LOGOUT
+   ┌────────────────────────────────────────────────────────────────────────┐
+   │ Usuario clic:     Botón "Cerrar Sesión"                                │
+   │ JS evento:        click en logoutBtn                                   │
+   │ Limpia sesión:    usuarioActual = {id: 0, nombre: ''}                 │
+   │ Pantalla:         Vuelve a login (sin hacer petición HTTP)             │
+   │ ✓ NO NECESITA:    Endpoint de logout (sesión client-side)             │
+   └────────────────────────────────────────────────────────────────────────┘
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            📊 INDEPENDENCIA TÉCNICA
+════════════════════════════════════════════════════════════════════════════════
+
+ ┌─ FRONTEND AGNÓSTICO
+ │  └─ Puede cambiar a React/Vue/Angular sin tocar backend
+ │  └─ Solo necesita que API mantenga el contrato JSON
+ │
+ └─ BACKEND AGNÓSTICO
+    └─ Podría reemplazarse Java por Node/Python/Go
+    └─ Siempre que mantenga los mismos endpoints
+
+ ┌─ BASE DE DATOS AGNÓSTICA
+ │  └─ Podría migrarse a PostgreSQL/MariaDB/SQLServer
+ │  └─ Con cambios mínimos en connection string
+
+
+════════════════════════════════════════════════════════════════════════════════
+                              ✅ VERIFICACIONES
+════════════════════════════════════════════════════════════════════════════════
+
+✓ Binary protocol de MySQL:      FUNCIONANDO
+✓ Manejo de UTF-8 (acentos):     FUNCIONANDO
+✓ Transacciones (ACID):          FUNCIONANDO
+✓ Pool de conexiones:            DEFAULT (podría optimizarse)
+✓ Error handling:                IMPLEMENTADO
+✓ CORS:                          HABILITADO (dev)
+✓ Limpieza de recursos:          ✓ (try-with-resources)
+✓ Prevención SQL Injection:      ✓ (PreparedStatements)
+
+
+════════════════════════════════════════════════════════════════════════════════
+                                  🚀 PRÓXIMO INICIO
+════════════════════════════════════════════════════════════════════════════════
+
+Terminal 1️⃣  (Backend):
+  cd "C:\Users\MIGUEL-PC\Desktop\Programacion\ProyectoUniversidad"
+  mvn exec:java
+
+Terminal 2️⃣  (Frontend):
+  cd "C:\Users\MIGUEL-PC\Desktop\Programacion\ProyectoUniversidad"
+  npx http-server .
+
+Navegador 🌐  :
+  http://localhost:8080
+
+Login 🔐 :
+  Usuario: admin
+  Contraseña: 1234
+
+════════════════════════════════════════════════════════════════════════════════
+
